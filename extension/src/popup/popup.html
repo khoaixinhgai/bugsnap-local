@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BugSnap Local</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="../../icons/icon-48.png" alt="BugSnap Local logo" class="logo" width="28" height="28" />
+      <div>
+        <h1>BugSnap Local</h1>
+        <p class="subtitle">100% local · Zero cloud</p>
+      </div>
+    </div>
+    <button type="button" id="tier-btn" class="tier-pill" title="Manage Pro license">
+      Free · Upgrade
+    </button>
+  </header>
+
+  <main class="main">
+    <div id="error-banner" class="banner banner-error" role="alert" hidden></div>
+    <div id="info-banner" class="banner banner-info" role="status" hidden></div>
+
+    <section class="actions-grid" aria-label="Capture actions">
+      <button type="button" id="btn-snap" class="btn btn-primary btn-full">
+        <span class="btn-icon" aria-hidden="true">📸</span>
+        <span class="btn-text">
+          <strong>Snap Bug Now</strong>
+          <small>Screenshot + diagnostics · Alt+Shift+B</small>
+        </span>
+      </button>
+
+      <button type="button" id="btn-crop" class="btn btn-secondary">
+        <span class="btn-icon" aria-hidden="true">✂️</span>
+        <span>Snap &amp; Crop</span>
+      </button>
+
+      <button type="button" id="btn-record" class="btn btn-secondary" aria-pressed="false">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span id="record-label">Record Logs</span>
+      </button>
+    </section>
+
+    <p class="tip">
+      <strong>Tip:</strong> Click <em>Record Logs</em> before reproducing a bug to capture live Console errors, failed API calls, and auto Repro Steps.
+    </p>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Recent Local Snaps</h2>
+        <div class="section-actions">
+          <span id="history-quota" class="muted-small">0 / 3</span>
+          <button type="button" id="btn-clear-all" class="link-btn" hidden>Clear all</button>
+        </div>
+      </div>
+      <ul id="snaps-list" class="snaps-list"></ul>
+      <div id="empty-state" class="empty-state">
+        No bug snaps saved locally yet. Snap any webpage to open BugSnap Studio.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <label class="toggle-row">
+      <input type="checkbox" id="toggle-mask" checked />
+      <span>Auto-mask tokens &amp; URL secrets</span>
+    </label>
+  </footer>
+
+  <!-- Gumroad Pro License Modal -->
+  <dialog id="license-dialog" class="modal">
+    <form method="dialog" class="modal-box" id="license-form">
+      <div class="modal-head">
+        <h3 id="license-modal-title">BugSnap Local Pro</h3>
+        <button type="button" id="btn-close-license" class="icon-close" aria-label="Close">×</button>
+      </div>
+
+      <div id="pro-active-view" hidden>
+        <div class="pro-badge-box">
+          <strong>Pro Lifetime Active</strong>
+          <p id="pro-email-label" class="muted-small"></p>
+        </div>
+        <p class="modal-desc">
+          All Pro features are unlocked in this browser: Blur/Redact PII, unlimited Console &amp; Network logs, Jira/Linear/Slack templates, offline HTML &amp; JSON reports, and 50 local snaps.
+        </p>
+        <div class="modal-actions">
+          <button type="button" id="btn-deactivate" class="btn btn-danger-outline">Remove License</button>
+          <button type="button" id="btn-done-pro" class="btn btn-primary">Done</button>
+        </div>
+      </div>
+
+      <div id="pro-upgrade-view">
+        <p class="modal-desc">
+          Pay once, keep forever. Zero cloud subscriptions — everything stays on your machine.
+        </p>
+        <ul class="pro-perks">
+          <li>Blur / pixelate emails, tokens &amp; PII on screenshots</li>
+          <li>Full Console stack traces, Network errors &amp; Repro Steps</li>
+          <li>Jira Wiki, Linear/Notion &amp; Slack templates</li>
+          <li>Self-contained offline interactive HTML &amp; JSON export</li>
+          <li>Clean unbranded output + 50 local snap history</li>
+        </ul>
+
+        <a id="gumroad-buy-link" class="btn btn-primary btn-full buy-link" target="_blank" rel="noopener noreferrer">
+          Get Lifetime Pro — $9 one-time
+        </a>
+
+        <div class="divider"><span>Already bought a license?</span></div>
+
+        <label class="field-label" for="license-key-input">Gumroad License Key</label>
+        <input
+          type="text"
+          id="license-key-input"
+          class="text-input"
+          placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <p id="license-feedback" class="feedback" role="status"></p>
+        <button type="button" id="btn-activate-key" class="btn btn-secondary btn-full">
+          Activate License Key
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

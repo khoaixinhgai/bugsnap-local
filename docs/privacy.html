@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — BugSnap Local</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="nav-brand" href="./index.html">BugSnap Local</a>
+      <div class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </nav>
+
+    <main class="prose">
+      <h1>Privacy Policy for BugSnap Local</h1>
+      <p><strong>Last updated:</strong> December 3, 2026</p>
+
+      <p>
+        BugSnap Local is engineered to operate <strong>100% locally on your device</strong>.
+        We do not run backend servers to collect, store, view, or analyze your screenshots,
+        browsing history, console logs, or network data.
+      </p>
+
+      <h2>1. Data Handled Locally on Your Device</h2>
+      <p>Only when you explicitly trigger a capture or turn on Log Recording on the active tab, BugSnap Local temporarily processes the following information inside your browser:</p>
+      <ul>
+        <li>Visible tab screenshot image for your local annotation workspace.</li>
+        <li>Page metadata (URL, page title, viewport dimensions, browser/OS version, and page load timings).</li>
+        <li>Console logs, uncaught error messages, failed HTTP request metadata, and clicked element labels (password inputs and form values are never recorded).</li>
+        <li>Your extension preferences (dark/light theme, secret masking toggle, default export template) and your saved local snaps.</li>
+      </ul>
+      <p>
+        All of this data is stored exclusively in your browser's local storage (<code>chrome.storage.local</code> and ephemeral <code>chrome.storage.session</code>).
+        We do <strong>not</strong> use <code>chrome.storage.sync</code>, analytics SDKs, cookies, or tracking pixels.
+      </p>
+
+      <h2>2. Automatic Secret &amp; Credential Protection</h2>
+      <p>
+        By default, BugSnap Local masks common sensitive URL query parameters (such as <code>token</code>, <code>api_key</code>, <code>password</code>, and <code>jwt</code>) and Bearer tokens in captured logs.
+        Storage inspection reads key names only and never reads <code>localStorage</code> or <code>sessionStorage</code> values.
+      </p>
+
+      <h2>3. Third-Party Services (Optional Pro License Verification Only)</h2>
+      <p>
+        If you choose to purchase a Pro license key and enter it inside the extension, BugSnap Local sends only your license key and product identifier over HTTPS directly to
+        <strong>Gumroad</strong> (<code>https://api.gumroad.com/v2/licenses/verify</code>) to verify purchase validity.
+        No screenshots, webpage URLs, logs, or browsing data are ever sent to Gumroad or any other party.
+        See <a href="https://gumroad.com/privacy" target="_blank" rel="noopener noreferrer">Gumroad's Privacy Policy</a>.
+      </p>
+
+      <h2>4. Data Sharing &amp; Selling</h2>
+      <p>
+        BugSnap Local does not sell, rent, transfer, or share user data with any third party.
+        Exports (clipboard copy, PNG, Markdown, HTML, JSON) occur strictly on your device and are shared only where you manually choose to paste or attach them.
+      </p>
+
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>
+        Saved local snaps remain on your device until you delete individual snaps, click <strong>Clear all</strong> in the extension popup, or uninstall the extension (which removes all local extension storage).
+      </p>
+
+      <h2>6. Changes to This Policy</h2>
+      <p>
+        If our data practices change in future versions, we will update this page and adjust the "Last updated" date above.
+      </p>
+
+      <h2>7. Contact</h2>
+      <p>
+        For privacy questions or support requests, contact <a href="mailto:tienthanh.phamm@gmail.com">tienthanh.phamm@gmail.com</a>.
+      </p>
+    </main>
+
+    <footer>
+      <span>© 2026 BugSnap Local</span>
+      <span><a href="./index.html">Back to Home</a></span>
+    </footer>
+  </div>
+</body>
+</html>

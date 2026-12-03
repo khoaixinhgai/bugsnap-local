@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BugSnap Studio — BugSnap Local</title>
+  <link rel="stylesheet" href="studio.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <img src="../../icons/icon-48.png" alt="BugSnap Local" class="brand-logo" width="28" height="28" />
+      <input
+        type="text"
+        id="bug-title"
+        class="title-input"
+        placeholder="Describe the bug title…"
+        aria-label="Bug title"
+      />
+      <select id="severity-select" class="select-pill" aria-label="Severity">
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="medium" selected>Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" id="btn-theme" class="btn-ghost" title="Toggle Dark/Light theme">Theme</button>
+      <button type="button" id="btn-pro-status" class="tier-btn">Free · Unlock Pro ($9)</button>
+      <button type="button" id="btn-copy-img" class="btn btn-secondary" title="Copy annotated PNG to clipboard">
+        Copy PNG
+      </button>
+      <button type="button" id="btn-copy-md" class="btn btn-primary" title="Copy formatted bug report">
+        Copy Markdown
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left pane: Canvas annotation editor -->
+    <section class="canvas-pane" aria-label="Screenshot annotation editor">
+      <div class="toolbar" role="toolbar" aria-label="Drawing tools">
+        <div class="tool-group">
+          <button type="button" class="tool-btn active" data-tool="arrow" title="Arrow (A)">↗ Arrow</button>
+          <button type="button" class="tool-btn" data-tool="rect" title="Highlight Box (R)">▢ Box</button>
+          <button type="button" class="tool-btn" data-tool="step" title="Numbered Step Badge (N)">① Step</button>
+          <button type="button" class="tool-btn" data-tool="text" title="Text Callout (T)">T Text</button>
+          <button type="button" class="tool-btn" data-tool="pen" title="Freehand Pen (P)">✎ Pen</button>
+          <button type="button" class="tool-btn" data-tool="blur" id="tool-blur" title="Blur / Redact Sensitive Info (B)">
+            ▒ Blur <span class="pro-tag" id="blur-pro-tag">PRO</span>
+          </button>
+          <button type="button" class="tool-btn" data-tool="crop" title="Crop Area (C)">✂ Crop</button>
+        </div>
+
+        <div class="tool-sep" aria-hidden="true"></div>
+
+        <div class="tool-group" aria-label="Color palette">
+          <button type="button" class="swatch active" data-color="#ef4444" style="--swatch:#ef4444" aria-label="Red"></button>
+          <button type="button" class="swatch" data-color="#f97316" style="--swatch:#f97316" aria-label="Orange"></button>
+          <button type="button" class="swatch" data-color="#facc15" style="--swatch:#facc15" aria-label="Yellow"></button>
+          <button type="button" class="swatch" data-color="#22c55e" style="--swatch:#22c55e" aria-label="Green"></button>
+          <button type="button" class="swatch" data-color="#38bdf8" style="--swatch:#38bdf8" aria-label="Blue"></button>
+          <button type="button" class="swatch" data-color="#ffffff" style="--swatch:#ffffff" aria-label="White"></button>
+        </div>
+
+        <div class="tool-sep" aria-hidden="true"></div>
+
+        <div class="tool-group">
+          <button type="button" class="size-btn" data-size="2" title="Thin stroke">S</button>
+          <button type="button" class="size-btn active" data-size="4" title="Medium stroke">M</button>
+          <button type="button" class="size-btn" data-size="7" title="Bold stroke">L</button>
+        </div>
+
+        <div class="tool-sep" aria-hidden="true"></div>
+
+        <div class="tool-group">
+          <button type="button" id="btn-undo" class="tool-btn" title="Undo (Cmd/Ctrl+Z)">↶ Undo</button>
+          <button type="button" id="btn-redo" class="tool-btn" title="Redo (Cmd/Ctrl+Shift+Z)">↷ Redo</button>
+          <button type="button" id="btn-reset-crop" class="tool-btn" hidden>Reset Crop</button>
+          <button type="button" id="btn-clear-draw" class="tool-btn">Clear</button>
+        </div>
+      </div>
+
+      <div class="canvas-stage" id="canvas-stage">
+        <canvas id="editor-canvas"></canvas>
+        <div id="missing-snap" class="missing-snap" hidden>
+          <h2>No bug snap loaded</h2>
+          <p>Click the BugSnap Local toolbar icon on any webpage to capture a bug report.</p>
+        </div>
+      </div>
+
+      <div class="export-bar">
+        <span id="canvas-meta" class="muted">100% local · Nothing uploaded</span>
+        <div class="export-actions">
+          <button type="button" id="btn-dl-png" class="btn btn-secondary btn-sm">Download PNG</button>
+          <button type="button" id="btn-dl-html" class="btn btn-secondary btn-sm">
+            Export Offline HTML <span class="pro-tag" id="html-pro-tag">PRO</span>
+          </button>
+          <button type="button" id="btn-dl-json" class="btn btn-secondary btn-sm">
+            Export JSON <span class="pro-tag" id="json-pro-tag">PRO</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right pane: Diagnostics & Report Builder -->
+    <aside class="inspector-pane" aria-label="Diagnostics and report builder">
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="report">Report</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="console">
+          Console <span id="badge-console" class="count-badge">0</span>
+        </button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="network">
+          Network <span id="badge-network" class="count-badge">0</span>
+        </button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="env">Env</button>
+      </nav>
+
+      <!-- Tab 1: Report & Markdown Preview -->
+      <section class="tab-panel active" id="panel-report" role="tabpanel">
+        <div class="field-group">
+          <label for="template-select">Output Format</label>
+          <select id="template-select" class="input-control">
+            <option value="github">GitHub / GitLab Markdown (Free)</option>
+            <option value="jira">Jira Wiki Markup (PRO)</option>
+            <option value="linear">Linear / Notion Markdown (PRO)</option>
+            <option value="slack">Slack Message (PRO)</option>
+          </select>
+        </div>
+
+        <div class="field-grid-2">
+          <div class="field-group">
+            <label for="actual-input">Actual Behavior</label>
+            <textarea id="actual-input" class="input-control" rows="2" placeholder="What went wrong?"></textarea>
+          </div>
+          <div class="field-group">
+            <label for="expected-input">Expected Behavior</label>
+            <textarea id="expected-input" class="input-control" rows="2" placeholder="What should happen?"></textarea>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="steps-input">Steps to Reproduce (one step per line)</label>
+          <textarea id="steps-input" class="input-control mono" rows="4"></textarea>
+        </div>
+
+        <fieldset class="checkbox-fieldset">
+          <legend>Include in Export</legend>
+          <label><input type="checkbox" id="inc-steps" checked /> Steps</label>
+          <label><input type="checkbox" id="inc-env" checked /> Environment</label>
+          <label><input type="checkbox" id="inc-console" checked /> Console Errors</label>
+          <label><input type="checkbox" id="inc-network" checked /> Failed Network</label>
+          <label><input type="checkbox" id="inc-perf" checked /> Timings</label>
+          <label><input type="checkbox" id="inc-storage" /> Storage Keys</label>
+        </fieldset>
+
+        <div class="preview-header">
+          <span>Live Output Preview</span>
+          <button type="button" id="btn-copy-md-inline" class="link-action">Copy text</button>
+        </div>
+        <pre id="markdown-preview" class="code-preview"></pre>
+      </section>
+
+      <!-- Tab 2: Console Logs -->
+      <section class="tab-panel" id="panel-console" role="tabpanel" hidden>
+        <div class="filter-bar">
+          <button type="button" class="chip active" data-cfilter="all">All</button>
+          <button type="button" class="chip" data-cfilter="error">Errors</button>
+          <button type="button" class="chip" data-cfilter="warn">Warnings</button>
+          <input type="search" id="console-search" class="search-mini" placeholder="Filter logs…" />
+        </div>
+        <div id="console-hint" class="hint-box" hidden>
+          Live console capture wasn't armed before this snap. Click <strong>Record Logs</strong> in the extension popup before reproducing next time!
+        </div>
+        <div id="console-list" class="log-list"></div>
+      </section>
+
+      <!-- Tab 3: Network Requests -->
+      <section class="tab-panel" id="panel-network" role="tabpanel" hidden>
+        <div class="filter-bar">
+          <button type="button" class="chip active" data-nfilter="all">All</button>
+          <button type="button" class="chip" data-nfilter="failed">Failed (4xx/5xx)</button>
+          <button type="button" class="chip" data-nfilter="slow">Slow (&gt;1s)</button>
+        </div>
+        <div id="network-list" class="log-list"></div>
+      </section>
+
+      <!-- Tab 4: Environment -->
+      <section class="tab-panel" id="panel-env" role="tabpanel" hidden>
+        <dl id="env-table" class="env-list"></dl>
+        <div id="broken-images-box" class="sub-card" hidden>
+          <h3>Broken Images</h3>
+          <ul id="broken-images-list" class="mono-list"></ul>
+        </div>
+        <div id="storage-keys-box" class="sub-card">
+          <h3>Storage Key Names (Values Never Read)</h3>
+          <div id="storage-keys-content" class="muted"></div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Text Callout Modal -->
+  <dialog id="text-dialog" class="modal">
+    <form method="dialog" class="modal-box" id="text-form">
+      <div class="modal-head">
+        <h3>Add Callout Label</h3>
+        <button type="button" id="btn-cancel-text" class="icon-close" aria-label="Cancel">×</button>
+      </div>
+      <input
+        type="text"
+        id="callout-text-input"
+        class="input-control"
+        placeholder="e.g. Button overflows on 1280px"
+        maxlength="120"
+      />
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-text-2" class="btn btn-secondary btn-sm">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm">Add Label</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Gumroad Pro Upgrade & License Modal -->
+  <dialog id="pro-dialog" class="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="pro-modal-title">Unlock BugSnap Local Pro</h3>
+        <button type="button" id="btn-close-pro" class="icon-close" aria-label="Close">×</button>
+      </div>
+      <p id="pro-reason-banner" class="reason-pill" hidden></p>
+
+      <div id="studio-pro-active" hidden>
+        <div class="pro-active-card">
+          <strong>Pro Lifetime Activated</strong>
+          <p id="studio-pro-email" class="muted"></p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btn-studio-deactivate" class="btn btn-secondary btn-sm">Deactivate</button>
+          <button type="button" id="btn-studio-done" class="btn btn-primary btn-sm">Done</button>
+        </div>
+      </div>
+
+      <div id="studio-pro-upgrade">
+        <p class="muted">
+          No cloud uploads. No $19/month SaaS subscription. Pay once on Gumroad and own it forever.
+        </p>
+        <ul class="perk-list">
+          <li><strong>Blur / Pixelate Redact</strong> tool to hide customer PII, emails &amp; tokens</li>
+          <li><strong>Unlimited Console &amp; Network</strong> logs + stack traces in reports</li>
+          <li><strong>Jira Wiki, Linear/Notion &amp; Slack</strong> ready-to-paste templates</li>
+          <li><strong>Self-contained Offline HTML &amp; JSON</strong> bug report exports</li>
+          <li><strong>Unbranded output</strong> + up to 50 saved local snaps</li>
+        </ul>
+
+        <a id="studio-buy-link" class="btn btn-primary full-width" target="_blank" rel="noopener noreferrer">
+          Buy Lifetime Pro — $9 one-time
+        </a>
+
+        <div class="divider"><span>Have a Gumroad license key?</span></div>
+        <input
+          type="text"
+          id="studio-license-input"
+          class="input-control mono"
+          placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <p id="studio-license-feedback" class="feedback" role="status"></p>
+        <button type="button" id="btn-studio-activate" class="btn btn-secondary full-width">
+          Activate Pro License
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="studio.js"></script>
+</body>
+</html>

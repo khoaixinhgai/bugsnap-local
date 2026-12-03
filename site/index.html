@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BugSnap Local — 1-Click Local Bug Reporter for Developers &amp; QA</title>
+  <meta name="description" content="Capture annotated screenshots, console errors, failed network requests, and browser info into Markdown or offline HTML — 100% local, zero cloud, $9 lifetime." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="nav-brand" href="./index.html">BugSnap Local</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="eyebrow">100% Local · Zero Cloud Uploads · No Monthly Subscription</span>
+      <h1>Turn messy bugs into clean issue tickets in 1 click.</h1>
+      <p>
+        Capture annotated screenshots, redact sensitive data, collect console errors, failed network requests,
+        and auto repro steps — paste straight into GitHub, Jira, GitLab, Linear, or Slack.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">Install Free for Chrome</a>
+        <a class="btn btn-secondary" href="https://tienthanh55.gumroad.com/l/bugsnap-local-pro" target="_blank" rel="noopener noreferrer">
+          Get Lifetime Pro — $9
+        </a>
+      </div>
+      <div class="trust-strip">
+        <span>✓ Runs 100% offline in your browser</span>
+        <span>✓ No account or login required</span>
+        <span>✓ Auto-masks tokens &amp; URL secrets</span>
+        <span>✓ Minimal permissions (no &lt;all_urls&gt;)</span>
+      </div>
+    </header>
+
+    <section class="section" id="features">
+      <h2>Built for Devs, QA Engineers &amp; Agencies Who Care About Privacy</h2>
+      <p class="section-sub">Stop paying $19–$59/month per seat just to upload staging screenshots to someone else's cloud.</p>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Annotate &amp; Redact Fast</h3>
+          <p>Draw crisp arrows, highlight boxes, numbered step badges, text labels, crop tightly, and pixelate customer PII or tokens before sharing.</p>
+        </article>
+        <article class="card">
+          <h3>Console &amp; Failed API Capture</h3>
+          <p>Arm live diagnostics with 1 click to record Console errors with stack traces, failed fetch/XHR requests (4xx/5xx), and automatic user action steps.</p>
+        </article>
+        <article class="card">
+          <h3>Paste Anywhere Instantly</h3>
+          <p>Copy annotated PNG directly to clipboard (`Cmd/Ctrl+V`), copy clean Markdown/Jira/Slack templates, or export a single offline interactive HTML bug report.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What Your Developers Actually Receive</h2>
+      <p class="section-sub">Structured, reproducible, zero back-and-forth.</p>
+      <pre class="code-demo">## [HIGH] POST /api/v2/checkout failed (500)
+
+### Steps to Reproduce
+1. Clicked button "Apply Coupon" (#coupon-btn)
+2. Clicked button "Complete Payment" (#checkout-submit)
+
+### Environment
+| Field | Value |
+| :--- | :--- |
+| **URL** | https://staging.myapp.com/checkout?token=[REDACTED] |
+| **Browser / OS** | Chrome 131.0 · macOS |
+| **Viewport** | 1440×900 (DPR 2) |
+| **Timing** | TTFB 112ms · DCL 480ms · Load 910ms |
+
+### Console Errors (1)
+```text
+[14:22:09] ERROR: TypeError: Cannot read properties of undefined (reading 'discountCents')
+  at applyCoupon (checkout.bundle.js:418:22)
+```
+
+### Failed Network Requests (1)
+| Method | Status | Duration | URL |
+| :--- | :--- | :--- | :--- |
+| `POST` | **500** | 342ms | `https://staging.myapp.com/api/v2/checkout` |</pre>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2>Simple Pricing — Pay Once, Own Forever</h2>
+      <p class="section-sub">Generous free tier with zero login walls. Upgrade once when you want power exports.</p>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Free</h3>
+          <div class="price-tag">$0 <small>forever</small></div>
+          <ul class="check-list">
+            <li>Unlimited screenshots &amp; cropping</li>
+            <li>Arrows, boxes, step badges, pen &amp; text</li>
+            <li>Copy PNG to clipboard &amp; Download PNG</li>
+            <li>Environment table + GitHub Markdown</li>
+            <li>Preview of Console &amp; Network errors</li>
+            <li>3 recent local snaps saved</li>
+          </ul>
+          <a class="btn btn-secondary" href="#">Add to Chrome (Free)</a>
+        </div>
+
+        <div class="price-card featured">
+          <h3>Lifetime Pro (Early Bird)</h3>
+          <div class="price-tag">$9 <small>one-time payment</small></div>
+          <ul class="check-list">
+            <li>Everything in Free, forever</li>
+            <li>Blur / Pixelate Redaction for PII &amp; tokens</li>
+            <li>Unlimited Console stack traces, Network logs &amp; Repro Steps</li>
+            <li>Jira Wiki, Linear/Notion &amp; Slack templates</li>
+            <li>Self-contained Offline Interactive HTML &amp; JSON export</li>
+            <li>Clean unbranded output + 50 local snaps</li>
+          </ul>
+          <a class="btn btn-primary" href="https://tienthanh55.gumroad.com/l/bugsnap-local-pro" target="_blank" rel="noopener noreferrer">
+            Buy Pro License Key ($9)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 BugSnap Local · Built for local-first bug reporting</span>
+      <span><a href="./privacy.html">Privacy Policy</a> · <a href="mailto:tienthanh.phamm@gmail.com">Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>
