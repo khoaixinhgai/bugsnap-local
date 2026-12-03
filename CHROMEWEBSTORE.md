@@ -120,7 +120,7 @@ tienthanh.phamm@gmail.com
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.0 | 2026-12-03 | Initial release: 1-click screenshot & diagnostics capture, canvas annotation editor, on-demand console/network/repro recorder, Markdown/Jira/Linear/Slack/HTML/JSON exports, and Gumroad Pro license verification. | Draft |
+| 1.0.0 | 2026-12-03 | Initial release: 1-click screenshot & diagnostics capture, canvas annotation editor, on-demand console/network/repro recorder, Markdown/Jira/Linear/Slack/HTML/JSON exports, and Gumroad Pro license verification. Extension ID: `blalcgpaphpkmnpamhipbjanbcnegedb` | In Review |
 
 ## Review Notes
 

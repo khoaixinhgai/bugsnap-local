@@ -75,7 +75,7 @@ Mục tiêu chỉ cần **3 người mua / tháng** (3 × 9 USD ≈ 27 USD gross
 >
 > Core features are completely free forever. There's an optional **$9 one-time lifetime Pro key** if you want Blur redaction, Jira/Linear/Slack templates, unlimited log exports, and offline HTML reports.
 >
-> Chrome Web Store: [LINK]
+> Chrome Web Store: https://chromewebstore.google.com/detail/blalcgpaphpkmnpamhipbjanbcnegedb
 > Would love brutal feedback from other devs & QA engineers!
 
 ### 2. Hacker News (`Show HN`)
@@ -98,7 +98,7 @@ Mục tiêu chỉ cần **3 người mua / tháng** (3 × 9 USD ≈ 27 USD gross
 > 📋 1-click copy GitHub / Jira / Slack Markdown
 > 🔒 100% local · No login · $9 once (free tier included)
 >
-> Try it here: [CHROME_STORE_LINK]
+> Try it here: https://chromewebstore.google.com/detail/blalcgpaphpkmnpamhipbjanbcnegedb
 > *(Đính kèm ảnh `store-assets/screenshot-1-1280x800.png` hoặc video quay màn hình 20 giây!)*
 
 ### 4. Cộng đồng Dev / QA Việt Nam (Facebook Groups / Threads / Viblo)
@@ -111,7 +111,7 @@ Mục tiêu chỉ cần **3 người mua / tháng** (3 × 9 USD ≈ 27 USD gross
 > - Copy thẳng ảnh PNG (`Ctrl+V` vào Slack/Jira) hoặc Copy Markdown sạch đẹp dán vào GitHub/GitLab/Jira
 > - Bản Free dùng thoải mái không bắt đăng nhập!
 >
-> Link cài thử Chrome Web Store: [LINK]
+> Link cài thử Chrome Web Store: https://chromewebstore.google.com/detail/blalcgpaphpkmnpamhipbjanbcnegedb
 > Anh em QA/Dev dùng thử góp ý giúp mình cải thiện thêm nhé!
 
 ---
